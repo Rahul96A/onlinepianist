@@ -1,0 +1,172 @@
+/* ===== WHITE KEY ===== */
+.whiteKey {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #d4d4d4 0%, #e8e8e8 3%, #f7f7f7 8%, #fff 25%, #fff 80%, #f0f0f0 95%, #e2e2e2 100%);
+  border-left: 1px solid rgba(180,180,180,0.6);
+  border-right: 1px solid rgba(180,180,180,0.6);
+  border-bottom: none;
+  border-radius: 0 0 6px 6px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: background 0.06s ease, box-shadow 0.06s ease;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  box-shadow:
+    inset 0 -6px 12px rgba(0,0,0,0.04),
+    inset 1px 0 0 rgba(255,255,255,0.8),
+    inset -1px 0 0 rgba(255,255,255,0.8),
+    0 2px 4px rgba(0,0,0,0.15);
+}
+
+.whiteKey:hover {
+  background: linear-gradient(180deg, #ccc 0%, #e0e0e0 3%, #f0f0f0 8%, #f8f8f8 25%, #f8f8f8 80%, #eaeaea 95%, #ddd 100%);
+}
+
+.whiteKey:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: -2px;
+  z-index: 5;
+}
+
+.whiteKeyActive {
+  background: linear-gradient(180deg,
+    #9370f0 0%, #a78bfa 5%, #b49aff 20%, #a78bfa 60%, #8b6fe6 90%, #7c5fd6 100%) !important;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.1),
+    0 0 24px rgba(139, 92, 246, 0.4),
+    0 0 48px rgba(139, 92, 246, 0.15);
+}
+
+.whiteKeyActive .noteLabel {
+  color: #fff !important;
+}
+
+.whiteKeyActive .keyboardHint {
+  color: #fff !important;
+  background: rgba(255,255,255,0.2) !important;
+  border-color: rgba(255,255,255,0.3) !important;
+}
+
+/* ===== BLACK KEY ===== */
+.blackKey {
+  position: absolute;
+  top: 0;
+  width: 60%;
+  height: 62%;
+  background: linear-gradient(180deg, #3a3a3a 0%, #2a2a2a 5%, #1e1e1e 30%, #161616 70%, #1a1a1a 90%, #222 100%);
+  border: none;
+  border-radius: 0 0 5px 5px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: background 0.06s ease, box-shadow 0.06s ease, height 0.06s ease;
+  z-index: 10;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  box-shadow:
+    -2px 0 3px rgba(0,0,0,0.3),
+    2px 0 3px rgba(0,0,0,0.3),
+    0 4px 8px rgba(0,0,0,0.5),
+    inset 0 -4px 6px rgba(0,0,0,0.5),
+    inset 0 1px 1px rgba(100,100,100,0.3);
+}
+
+.blackKey:hover {
+  background: linear-gradient(180deg, #484848 0%, #383838 5%, #2a2a2a 30%, #222 70%, #262626 90%, #2e2e2e 100%);
+}
+
+.blackKey:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: -2px;
+  z-index: 15;
+}
+
+.blackKeyActive {
+  background: linear-gradient(180deg,
+    #7c3aed 0%, #6d28d9 10%, #5b21b6 40%, #4c1d95 80%, #3b1080 100%) !important;
+  height: 60%;
+  box-shadow:
+    -1px 0 2px rgba(0,0,0,0.3),
+    1px 0 2px rgba(0,0,0,0.3),
+    0 2px 4px rgba(0,0,0,0.4),
+    0 0 20px rgba(124, 58, 237, 0.5),
+    0 0 40px rgba(124, 58, 237, 0.2),
+    inset 0 -2px 3px rgba(0,0,0,0.3);
+}
+
+.blackKeyActive .blackNoteLabel {
+  color: #c4b5fd !important;
+}
+
+.blackKeyActive .blackKeyboardHint {
+  color: #e9d5ff !important;
+  background: rgba(255,255,255,0.2) !important;
+}
+
+/* ===== LABELS ===== */
+.keyboardHint {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #555;
+  background: rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 4px;
+  padding: 3px 7px;
+  pointer-events: none;
+  margin-bottom: 5px;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+.blackKeyboardHint {
+  color: #bbb;
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.12);
+  font-size: 11px;
+  padding: 2px 5px;
+}
+
+.noteLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #aaa;
+  pointer-events: none;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.blackNoteLabel {
+  color: #777;
+  font-size: 9px;
+}
+
+/* Middle C dot */
+.middleCDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f87171, #dc2626);
+  margin-top: 4px;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.6);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .whiteKey, .blackKey {
+    transition: none;
+  }
+}

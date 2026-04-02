@@ -1,0 +1,88 @@
+.pianoOuter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.visualArea {
+  flex: 1;
+  min-height: 100px;
+  background: linear-gradient(180deg, #06060e 0%, #0a0a1a 40%, #0e0e22 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.accentLine {
+  height: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg,
+    rgba(180,30,30,0.3) 0%,
+    #dc2626 20%,
+    #ef4444 50%,
+    #dc2626 80%,
+    rgba(180,30,30,0.3) 100%);
+  box-shadow:
+    0 0 8px rgba(239,68,68,0.4),
+    0 0 20px rgba(239,68,68,0.15),
+    0 -2px 8px rgba(239,68,68,0.1);
+}
+
+.keyboardArea {
+  width: 100%;
+  background: linear-gradient(180deg, #12122a 0%, #0e0e22 100%);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.keysRow {
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 38vh, 300px);
+}
+
+.whiteKeySlot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.blackKeyOverlay {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.blackKeyOverlay > button {
+  pointer-events: auto;
+}
+
+/* Sustain mode: accent line turns purple */
+.sustainGlow .accentLine {
+  background: linear-gradient(90deg,
+    rgba(91,33,182,0.3) 0%,
+    #7c3aed 20%,
+    #a78bfa 50%,
+    #7c3aed 80%,
+    rgba(91,33,182,0.3) 100%);
+  box-shadow:
+    0 0 12px rgba(139,92,246,0.5),
+    0 0 30px rgba(139,92,246,0.2),
+    0 -3px 12px rgba(139,92,246,0.15);
+}
+
+@media (max-width: 640px) {
+  .keyboardArea {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .keysRow {
+    min-width: 800px;
+  }
+}
